@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Good Dog Portrait">
+  <rect width="64" height="64" rx="14" fill="#100b09"/>
+  <circle cx="32" cy="32" r="25" fill="#d8aa4e"/>
+  <circle cx="32" cy="32" r="20" fill="#1c1310"/>
+  <path
+    d="M18 30c0-8 6-14 14-14s14 6 14 14v8c0 7-6 12-14 12s-14-5-14-12z"
+    fill="#f7efe3"
+  />
+  <path d="M19 26 11 17c-2-2-1-6 3-6 7 1 11 7 11 14z" fill="#8e5b2c"/>
+  <path d="m45 26 8-9c2-2 1-6-3-6-7 1-11 7-11 14z" fill="#8e5b2c"/>
+  <circle cx="25" cy="32" r="3" fill="#100b09"/>
+  <circle cx="39" cy="32" r="3" fill="#100b09"/>
+  <path d="M29 39c1-2 5-2 6 0-1 3-5 3-6 0z" fill="#100b09"/>
+  <path d="M24 44c5 4 11 4 16 0" fill="none" stroke="#100b09" stroke-width="3" stroke-linecap="round"/>
+</svg>

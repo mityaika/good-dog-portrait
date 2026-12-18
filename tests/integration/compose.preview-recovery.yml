@@ -1,0 +1,43 @@
+name: good-dog-preview-recovery-test
+services:
+  recovery-redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+  recovery-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: recovery
+      POSTGRES_PASSWORD: local-test-only
+      POSTGRES_DB: recovery
+    tmpfs: /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recovery"]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+  test:
+    build: ../../apps/api
+    working_dir: /srv/app
+    environment:
+      TEST_PREVIEW_WORKER_RECOVERY: '1'
+    volumes:
+      - ../:/repo/tests:ro
+    depends_on:
+      recovery-redis:
+        condition: service_healthy
+      recovery-postgres:
+        condition: service_healthy
+    command:
+      - /bin/sh
+      - -c
+      - >-
+        python -m pytest /repo/tests/integration/test_preview_worker_restart.py
+        -v -s -p no:cacheprovider --basetemp=/tmp/recovery-evidence --tb=short
+
+networks:
+  default:
+    internal: true
